@@ -1,0 +1,29 @@
+# Iki_PII_Masker profile. Validated with `pii_masker validate-profile` before every silver build,
+# then `verify` (value-based detection) runs on the masked output. Any finding blocks the stage.
+engine: pandas
+strategy: redact
+seed: 20260302
+salt: "dev-only-salt"        # overridden at run time by settings.masking_salt
+partial_keep: 3
+partial_side: right
+auto: false
+columns:
+  first_name: fake           # seeded per original value (see ADR-004)
+  last_name: fake
+  full_name: fake
+  national_id: hmac
+  email_address: hmac
+  license_code: hmac
+  phone: partial             # keep last 3 digits
+  street_address: "null"
+  clinical_note: keep        # free text: NOT whole-cell masked; see text_columns below
+# Our extension (ignored by pii_masker): which source columns each table masks.
+tables:
+  patients: [first_name, last_name, national_id, email_address, phone, street_address]
+  providers: [full_name, license_code]
+  encounters: [clinical_note]
+# Free-text columns: value-based detection, then each match is replaced by a typed placeholder
+# ([PHONE], [EMAIL], [ID], [CARD]).
+text_columns:
+  encounters: [clinical_note]
+reversible: false            # no vault in this project (keep the surface small)

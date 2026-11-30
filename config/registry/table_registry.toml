@@ -1,0 +1,718 @@
+# Table registry: the source of truth for ownership, grain, certification and PII (version controlled).
+# Script 11 loads it into ops_<env>.table_registry and lints it against the live catalog (rules M1..M10).
+# `scope` is the source system (bronze), domain (silver), subject area (gold, semantic) or empty (ops).
+
+[[table]]
+layer = "bronze"
+scope = "clinic_ops"
+table = "branches"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinic_ops_steward"
+grain = "One row per change event (or snapshot row) of branches."
+description = "Raw change events of source table clinic_ops.branches, exactly as extracted. Not for analysis."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["silver build (05_build_silver.py)"]
+retention_days = 30
+contract_version = 1
+
+[[table]]
+layer = "bronze"
+scope = "clinic_ops"
+table = "providers"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinic_ops_steward"
+grain = "One row per change event (or snapshot row) of providers."
+description = "Raw change events of source table clinic_ops.providers, exactly as extracted. Not for analysis."
+contains_pii = true
+pii_columns = ["full_name", "license_code"]
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["silver build (05_build_silver.py)"]
+retention_days = 30
+contract_version = 1
+
+[[table]]
+layer = "bronze"
+scope = "clinic_ops"
+table = "patients"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinic_ops_steward"
+grain = "One row per change event (or snapshot row) of patients."
+description = "Raw change events of source table clinic_ops.patients, exactly as extracted. Not for analysis."
+contains_pii = true
+pii_columns = ["first_name", "last_name", "national_id", "email_address", "phone", "street_address"]
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["silver build (05_build_silver.py)"]
+retention_days = 30
+contract_version = 1
+
+[[table]]
+layer = "bronze"
+scope = "clinic_ops"
+table = "appointments"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinic_ops_steward"
+grain = "One row per change event (or snapshot row) of appointments."
+description = "Raw change events of source table clinic_ops.appointments, exactly as extracted. Not for analysis."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["silver build (05_build_silver.py)"]
+retention_days = 30
+contract_version = 1
+
+[[table]]
+layer = "bronze"
+scope = "clinic_ops"
+table = "encounters"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinic_ops_steward"
+grain = "One row per change event (or snapshot row) of encounters."
+description = "Raw change events of source table clinic_ops.encounters, exactly as extracted. Not for analysis."
+contains_pii = true
+pii_columns = ["clinical_note"]
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["silver build (05_build_silver.py)"]
+retention_days = 30
+contract_version = 1
+
+[[table]]
+layer = "bronze"
+scope = "clinic_ops"
+table = "prescriptions"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinic_ops_steward"
+grain = "One row per change event (or snapshot row) of prescriptions."
+description = "Raw change events of source table clinic_ops.prescriptions, exactly as extracted. Not for analysis."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["silver build (05_build_silver.py)"]
+retention_days = 30
+contract_version = 1
+
+[[table]]
+layer = "bronze"
+scope = "clinic_ops"
+table = "lab_orders"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinic_ops_steward"
+grain = "One row per change event (or snapshot row) of lab_orders."
+description = "Raw change events of source table clinic_ops.lab_orders, exactly as extracted. Not for analysis."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["silver build (05_build_silver.py)"]
+retention_days = 30
+contract_version = 1
+
+[[table]]
+layer = "bronze"
+scope = "clinic_ops"
+table = "lab_results"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinic_ops_steward"
+grain = "One row per change event (or snapshot row) of lab_results."
+description = "Raw change events of source table clinic_ops.lab_results, exactly as extracted. Not for analysis."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["silver build (05_build_silver.py)"]
+retention_days = 30
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "patient"
+table = "patient"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "patient_steward"
+grain = "One row per patient_id (current state, soft-deleted rows kept)."
+description = "Masked current-state patient record."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "patient"
+table = "patient_identity_map"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "patient_steward"
+grain = "One row per patient_id."
+description = "Links re-registrations of the same person through person_key."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "patient"
+table = "patient_version"
+kind = "history"
+owner_role = "data_engineer"
+steward = "patient_steward"
+grain = "One row per change event of a patient."
+description = "Change history of city and insurance plan; feeds the SCD2 patient dimension."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "scheduling"
+table = "appointment"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "scheduling_steward"
+grain = "One row per appointment_id (current state, soft-deleted rows kept)."
+description = "Current state of every appointment."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "scheduling"
+table = "appointment_status_history"
+kind = "history"
+owner_role = "data_engineer"
+steward = "scheduling_steward"
+grain = "One row per status change of an appointment."
+description = "Status history with validity windows."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "scheduling"
+table = "provider"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "scheduling_steward"
+grain = "One row per provider_id (current state)."
+description = "Masked provider record."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "scheduling"
+table = "branch"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "scheduling_steward"
+grain = "One row per branch_id (current state)."
+description = "Clinic branch reference."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "clinical"
+table = "encounter"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinical_steward"
+grain = "One row per encounter_id (current state)."
+description = "Visit record with parsed vitals and masked clinical note."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "clinical"
+table = "prescription"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinical_steward"
+grain = "One row per prescription_id (current state)."
+description = "Prescriptions issued during encounters."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "clinical"
+table = "lab_order"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinical_steward"
+grain = "One row per lab_order_id (current state)."
+description = "Lab tests ordered during encounters."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "clinical"
+table = "lab_result"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "clinical_steward"
+grain = "One row per lab_result_id (current state)."
+description = "Lab results with abnormal flag."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "silver"
+scope = "reference"
+table = "diagnosis_code"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "reference_steward"
+grain = "One row per diagnosis code."
+description = "Diagnosis codes seen in encounters, with chapter and first-seen date."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["gold build (07_build_gold.py)", "data_steward", "data_scientist"]
+contract_version = 1
+
+[[table]]
+layer = "gold"
+scope = "operations"
+table = "dim_date"
+kind = "dim"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "One row per calendar date."
+description = "Calendar dimension."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "Join facts on date_key to group by week, month or weekday."
+
+[[table]]
+layer = "gold"
+scope = "operations"
+table = "dim_branch"
+kind = "dim"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "One row per branch."
+description = "Clinic branches."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "Join on branch_key to show branch names and regions."
+
+[[table]]
+layer = "gold"
+scope = "operations"
+table = "dim_provider"
+kind = "dim"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "One row per provider."
+description = "Providers and their branch and specialty."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "Join on provider_key to report by specialty."
+
+[[table]]
+layer = "gold"
+scope = "operations"
+table = "dim_patient"
+kind = "dim"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "One row per version of (city, insurance_plan) per patient_id."
+description = "Patients over time (type 2): city and insurance as they were when the visit was booked."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "Filter is_current to count today's patients; count distinct person_key to count people, not registrations."
+
+[[table]]
+layer = "gold"
+scope = "operations"
+table = "fct_appointment"
+kind = "fct"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "One row per non-deleted appointment."
+description = "Every appointment with its outcome, lead time and waiting time."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT outcome, count(*) FROM fct_appointment GROUP BY 1"
+
+[[table]]
+layer = "gold"
+scope = "operations"
+table = "agg_branch_daily"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "One row per branch per scheduled date."
+description = "Daily branch counts of scheduled, completed and no-show appointments, average wait and utilization."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT * FROM agg_branch_daily WHERE date >= current_date - 7"
+
+[[table]]
+layer = "gold"
+scope = "clinical"
+table = "fct_encounter"
+kind = "fct"
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+grain = "One row per non-deleted encounter."
+description = "Completed visits with diagnosis, vitals and blood-pressure band."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT diagnosis_chapter, count(*) FROM fct_encounter GROUP BY 1"
+
+[[table]]
+layer = "gold"
+scope = "clinical"
+table = "fct_prescription"
+kind = "fct"
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+grain = "One row per non-deleted prescription."
+description = "Prescriptions issued per visit."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT drug_name_generic, count(*) FROM fct_prescription GROUP BY 1 ORDER BY 2 DESC"
+
+[[table]]
+layer = "gold"
+scope = "clinical"
+table = "fct_lab_result"
+kind = "fct"
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+grain = "One row per non-deleted lab result."
+description = "Lab results with turnaround time in hours."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT lab_test_type, avg(turnaround_hours) FROM fct_lab_result GROUP BY 1"
+
+[[table]]
+layer = "gold"
+scope = "clinical"
+table = "agg_diagnosis_monthly"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+grain = "One row per branch, month and diagnosis code."
+description = "Monthly diagnosis counts by branch."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT diagnosis_chapter, sum(encounter_count) FROM agg_diagnosis_monthly GROUP BY 1"
+
+[[table]]
+layer = "gold"
+scope = "clinical"
+table = "agg_lab_turnaround_weekly"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+grain = "One row per lab test type per week."
+description = "Weekly lab turnaround by test type."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT * FROM agg_lab_turnaround_weekly ORDER BY week_start_date DESC"
+
+[[table]]
+layer = "semantic"
+scope = "operations"
+table = "v_no_show_rate"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "Share of finished appointments that were no-shows."
+description = "Share of finished appointments that were no-shows, per branch and day."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT * FROM v_no_show_rate LIMIT 10"
+
+[[table]]
+layer = "semantic"
+scope = "operations"
+table = "v_avg_wait_minutes"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "Average minutes between check-in and the start of the visit."
+description = "Average minutes between check-in and the start of the visit, per branch and day."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT * FROM v_avg_wait_minutes LIMIT 10"
+
+[[table]]
+layer = "semantic"
+scope = "operations"
+table = "v_utilization"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+grain = "Completed visits as a share of provider capacity."
+description = "Completed visits as a share of provider capacity, per branch and day."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT * FROM v_utilization LIMIT 10"
+
+[[table]]
+layer = "semantic"
+scope = "clinical"
+table = "v_lab_turnaround_hours"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+grain = "Average hours from lab order to result."
+description = "Average hours from lab order to result, per test type and week."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT * FROM v_lab_turnaround_hours LIMIT 10"
+
+[[table]]
+layer = "semantic"
+scope = "clinical"
+table = "v_diagnosis_mix"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+grain = "Share of each diagnosis chapter among a branch's encounters."
+description = "Share of each diagnosis chapter among a branch's encounters, per month."
+contains_pii = false
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+contract_version = 1
+how_to_use = "SELECT * FROM v_diagnosis_mix LIMIT 10"
+
+[[table]]
+layer = "ops"
+scope = ""
+table = "dq_results"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "operations_steward"
+grain = "One row per dq results record."
+description = "Pipeline operations table dq_results (rejects hold masked payloads only)."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer", "data_steward"]
+contract_version = 1
+
+[[table]]
+layer = "ops"
+scope = ""
+table = "silver_reject"
+kind = "reject"
+owner_role = "data_engineer"
+steward = "operations_steward"
+grain = "One row per silver reject record."
+description = "Pipeline operations table silver_reject (rejects hold masked payloads only)."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer", "data_steward"]
+contract_version = 1
+
+[[table]]
+layer = "ops"
+scope = ""
+table = "schema_drift_events"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "operations_steward"
+grain = "One row per schema drift events record."
+description = "Pipeline operations table schema_drift_events (rejects hold masked payloads only)."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer", "data_steward"]
+contract_version = 1
+
+[[table]]
+layer = "ops"
+scope = ""
+table = "lineage"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "operations_steward"
+grain = "One row per lineage record."
+description = "Pipeline operations table lineage (rejects hold masked payloads only)."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer", "data_steward"]
+contract_version = 1
+
+[[table]]
+layer = "ops"
+scope = ""
+table = "table_registry"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "operations_steward"
+grain = "One row per table registry record."
+description = "Pipeline operations table table_registry (rejects hold masked payloads only)."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer", "data_steward"]
+contract_version = 1
+
+[[table]]
+layer = "ops"
+scope = ""
+table = "standard_lint_results"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "operations_steward"
+grain = "One row per standard lint results record."
+description = "Pipeline operations table standard_lint_results (rejects hold masked payloads only)."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer", "data_steward"]
+contract_version = 1
+
+[[table]]
+layer = "ops"
+scope = ""
+table = "bronze_files"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "operations_steward"
+grain = "One row per bronze files record."
+description = "Pipeline operations table bronze_files (rejects hold masked payloads only)."
+contains_pii = false
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer", "data_steward"]
+contract_version = 1

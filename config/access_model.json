@@ -1,0 +1,13 @@
+{
+  "_comment": "Declared access model (single source of truth). Read by Terraform (infra/terraform/modules/iam) and by lint rule M6. Levels: none | read | read_write | admin | approved_tools.",
+  "layers": ["bronze", "silver", "gold", "semantic", "sandbox"],
+  "roles": {
+    "data_engineer":      {"bronze": "read_write", "silver": "read_write", "gold": "read",       "semantic": "read",       "sandbox": "own"},
+    "platform_admin":     {"bronze": "admin",      "silver": "admin",      "gold": "admin",      "semantic": "admin",      "sandbox": "admin"},
+    "analytics_engineer": {"bronze": "none",       "silver": "read",       "gold": "read_write", "semantic": "read_write", "sandbox": "own"},
+    "data_steward":       {"bronze": "none",       "silver": "read",       "gold": "read",       "semantic": "read",       "sandbox": "none"},
+    "data_scientist":     {"bronze": "none",       "silver": "read",       "gold": "read",       "semantic": "read",       "sandbox": "own"},
+    "analyst":            {"bronze": "none",       "silver": "none",       "gold": "read",       "semantic": "read",       "sandbox": "own"},
+    "business_user":      {"bronze": "none",       "silver": "none",       "gold": "approved_tools", "semantic": "read",   "sandbox": "none"}
+  }
+}

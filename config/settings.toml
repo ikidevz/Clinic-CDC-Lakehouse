@@ -1,0 +1,32 @@
+# Every choice lives here. Nothing is passed on the command line.
+environment = "dev"            # dev | test | prod  (part of every name)
+scale_profile = "dev"          # tiny | dev | demo | stress
+seed = 20260302
+start_date = "2026-03-02"      # first simulated business day (a Monday)
+days_to_simulate = 7
+run_date = "auto"              # "auto" or a date (YYYY-MM-DD) whose silver/gold you want to rebuild
+lookback_days = 14
+grace_days = 2
+slots_per_provider_day = 16
+bronze_retention_days = 30     # never shorter than lookback_days
+unresolved_alert_days = 3
+sandbox_ttl_days = 30
+extractor_batch_max_rows = 20000
+
+emulator_endpoint = "http://localhost:4566"   # Floci
+aws_region = "us-east-1"
+aws_access_key_id = "test"
+aws_secret_access_key = "test"
+
+# Docker PostgreSQL: OLTP = operational source, OLAP = warehouse (gold + semantic + ops)
+oltp_dsn = "postgresql://clinic:clinic@localhost:5433/clinic"
+olap_dsn = "postgresql://clinic:clinic@localhost:5434/clinic_dw"
+source_db_name = "clinic"
+
+masking_salt = "dev-only-salt"   # dummy; never a real secret
+approve_drift = []               # reviewed schema changes written as "table.column", e.g. ["patients.language"]
+log_level = "INFO"
+inject_defects = "auto"          # true | false | "auto" (on in dev/test, off in prod)
+defect_min_one = true            # fire every defect at least once per day even when the rate x volume rounds to zero
+
+serving_engine = "postgres"      # postgres | athena  (what script 09 queries)

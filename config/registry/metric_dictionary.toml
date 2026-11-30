@@ -1,0 +1,63 @@
+# One definition per metric. Each semantic view implements exactly one of these (sql/olap/20_semantic.sql);
+# check M-01 evaluates `fact_sql` (computed straight from the certified facts) and `view_sql` on the same sample
+# and requires equal answers. $-names are filled in by the naming function.
+
+[[metric]]
+name = "no_show_rate"
+view = "v_no_show_rate"
+subject = "operations"
+description = "No-shows divided by completed plus no-show appointments."
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+sample_sql = "SELECT branch_key AS b, date_key AS d FROM $gold_operations.agg_branch_daily WHERE appointments_completed + no_shows > 0 ORDER BY date_key DESC, branch_key LIMIT 3"
+view_sql = "SELECT no_show_rate FROM $semantic_operations.v_no_show_rate WHERE branch_key = %(b)s AND date_key = %(d)s"
+fact_sql = "SELECT sum(CASE WHEN is_no_show THEN 1 ELSE 0 END)::numeric / NULLIF(sum(CASE WHEN outcome IN ('completed','no_show') THEN 1 ELSE 0 END), 0) FROM $gold_operations.fct_appointment WHERE branch_key = %(b)s AND scheduled_date_key = %(d)s"
+tolerance = 0.0001
+
+[[metric]]
+name = "avg_wait_minutes"
+view = "v_avg_wait_minutes"
+subject = "operations"
+description = "Mean minutes between check-in and the start of the visit, over completed appointments."
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+sample_sql = "SELECT branch_key AS b, date_key AS d FROM $gold_operations.agg_branch_daily WHERE appointments_completed > 0 ORDER BY date_key DESC, branch_key LIMIT 3"
+view_sql = "SELECT avg_wait_minutes FROM $semantic_operations.v_avg_wait_minutes WHERE branch_key = %(b)s AND date_key = %(d)s"
+fact_sql = "SELECT round(avg(wait_minutes) FILTER (WHERE outcome = 'completed'), 2) FROM $gold_operations.fct_appointment WHERE branch_key = %(b)s AND scheduled_date_key = %(d)s"
+tolerance = 0.01
+
+[[metric]]
+name = "utilization"
+view = "v_utilization"
+subject = "operations"
+description = "Completed visits divided by (active providers times slots per provider per day), as a percentage capped at 100."
+owner_role = "analytics_engineer"
+steward = "operations_steward"
+sample_sql = "SELECT branch_key AS b, date_key AS d FROM $gold_operations.agg_branch_daily WHERE appointments_completed > 0 ORDER BY date_key DESC, branch_key LIMIT 3"
+view_sql = "SELECT utilization_pct FROM $semantic_operations.v_utilization WHERE branch_key = %(b)s AND date_key = %(d)s"
+fact_sql = "SELECT LEAST(100, round(100.0 * count(*) FILTER (WHERE f.outcome = 'completed') / NULLIF((SELECT count(*) FROM $gold_operations.dim_provider p WHERE p.branch_key = %(b)s AND p.status = 'active') * %(slots)s, 0), 2)) FROM $gold_operations.fct_appointment f WHERE f.branch_key = %(b)s AND f.scheduled_date_key = %(d)s"
+tolerance = 0.01
+
+[[metric]]
+name = "lab_turnaround_hours"
+view = "v_lab_turnaround_hours"
+subject = "clinical"
+description = "Mean hours between lab order and result, per test type and week."
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+sample_sql = "SELECT lab_test_type AS t, week_start_date AS w FROM $gold_clinical.agg_lab_turnaround_weekly ORDER BY week_start_date DESC, lab_test_type LIMIT 3"
+view_sql = "SELECT avg_turnaround_hours FROM $semantic_clinical.v_lab_turnaround_hours WHERE lab_test_type = %(t)s AND week_start_date = %(w)s"
+fact_sql = "SELECT round(avg(turnaround_hours), 2) FROM $gold_clinical.fct_lab_result WHERE lab_test_type = %(t)s AND resulted_at::date >= %(w)s AND resulted_at::date < %(w)s::date + 7"
+tolerance = 0.01
+
+[[metric]]
+name = "diagnosis_mix"
+view = "v_diagnosis_mix"
+subject = "clinical"
+description = "Encounters of a diagnosis chapter divided by all encounters of the branch in the month."
+owner_role = "analytics_engineer"
+steward = "clinical_steward"
+sample_sql = "SELECT branch_key AS b, month_start_date AS m, diagnosis_chapter AS c FROM $gold_clinical.agg_diagnosis_monthly GROUP BY 1,2,3 ORDER BY month_start_date DESC, branch_key, diagnosis_chapter LIMIT 3"
+view_sql = "SELECT share FROM $semantic_clinical.v_diagnosis_mix WHERE branch_key = %(b)s AND month_start_date = %(m)s AND diagnosis_chapter = %(c)s"
+fact_sql = "SELECT count(*) FILTER (WHERE diagnosis_chapter = %(c)s)::numeric / NULLIF(count(*) FILTER (WHERE diagnosis_code IS NOT NULL), 0) FROM $gold_clinical.fct_encounter WHERE branch_key = %(b)s AND month_start_date = %(m)s"
+tolerance = 0.0001

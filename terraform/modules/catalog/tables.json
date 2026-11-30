@@ -1,0 +1,2051 @@
+[
+  {
+    "layer": "bronze",
+    "scope": "clinic_ops",
+    "table": "branches",
+    "format": "json",
+    "location": "clinic_ops/branches/",
+    "columns": [
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "op",
+        "type": "string"
+      },
+      {
+        "name": "source_table",
+        "type": "string"
+      },
+      {
+        "name": "primary_key",
+        "type": "string"
+      },
+      {
+        "name": "before_image",
+        "type": "string"
+      },
+      {
+        "name": "after_image",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "string"
+      },
+      {
+        "name": "extracted_at",
+        "type": "string"
+      },
+      {
+        "name": "batch_id",
+        "type": "string"
+      },
+      {
+        "name": "source_file",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "ingest_date",
+        "type": "string"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinic_ops_steward",
+      "contains_pii": "false",
+      "grain": "One row per change event (or snapshot row) of branches."
+    }
+  },
+  {
+    "layer": "bronze",
+    "scope": "clinic_ops",
+    "table": "providers",
+    "format": "json",
+    "location": "clinic_ops/providers/",
+    "columns": [
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "op",
+        "type": "string"
+      },
+      {
+        "name": "source_table",
+        "type": "string"
+      },
+      {
+        "name": "primary_key",
+        "type": "string"
+      },
+      {
+        "name": "before_image",
+        "type": "string"
+      },
+      {
+        "name": "after_image",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "string"
+      },
+      {
+        "name": "extracted_at",
+        "type": "string"
+      },
+      {
+        "name": "batch_id",
+        "type": "string"
+      },
+      {
+        "name": "source_file",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "ingest_date",
+        "type": "string"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinic_ops_steward",
+      "contains_pii": "true",
+      "grain": "One row per change event (or snapshot row) of providers."
+    }
+  },
+  {
+    "layer": "bronze",
+    "scope": "clinic_ops",
+    "table": "patients",
+    "format": "json",
+    "location": "clinic_ops/patients/",
+    "columns": [
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "op",
+        "type": "string"
+      },
+      {
+        "name": "source_table",
+        "type": "string"
+      },
+      {
+        "name": "primary_key",
+        "type": "string"
+      },
+      {
+        "name": "before_image",
+        "type": "string"
+      },
+      {
+        "name": "after_image",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "string"
+      },
+      {
+        "name": "extracted_at",
+        "type": "string"
+      },
+      {
+        "name": "batch_id",
+        "type": "string"
+      },
+      {
+        "name": "source_file",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "ingest_date",
+        "type": "string"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinic_ops_steward",
+      "contains_pii": "true",
+      "grain": "One row per change event (or snapshot row) of patients."
+    }
+  },
+  {
+    "layer": "bronze",
+    "scope": "clinic_ops",
+    "table": "appointments",
+    "format": "json",
+    "location": "clinic_ops/appointments/",
+    "columns": [
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "op",
+        "type": "string"
+      },
+      {
+        "name": "source_table",
+        "type": "string"
+      },
+      {
+        "name": "primary_key",
+        "type": "string"
+      },
+      {
+        "name": "before_image",
+        "type": "string"
+      },
+      {
+        "name": "after_image",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "string"
+      },
+      {
+        "name": "extracted_at",
+        "type": "string"
+      },
+      {
+        "name": "batch_id",
+        "type": "string"
+      },
+      {
+        "name": "source_file",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "ingest_date",
+        "type": "string"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinic_ops_steward",
+      "contains_pii": "false",
+      "grain": "One row per change event (or snapshot row) of appointments."
+    }
+  },
+  {
+    "layer": "bronze",
+    "scope": "clinic_ops",
+    "table": "encounters",
+    "format": "json",
+    "location": "clinic_ops/encounters/",
+    "columns": [
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "op",
+        "type": "string"
+      },
+      {
+        "name": "source_table",
+        "type": "string"
+      },
+      {
+        "name": "primary_key",
+        "type": "string"
+      },
+      {
+        "name": "before_image",
+        "type": "string"
+      },
+      {
+        "name": "after_image",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "string"
+      },
+      {
+        "name": "extracted_at",
+        "type": "string"
+      },
+      {
+        "name": "batch_id",
+        "type": "string"
+      },
+      {
+        "name": "source_file",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "ingest_date",
+        "type": "string"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinic_ops_steward",
+      "contains_pii": "true",
+      "grain": "One row per change event (or snapshot row) of encounters."
+    }
+  },
+  {
+    "layer": "bronze",
+    "scope": "clinic_ops",
+    "table": "prescriptions",
+    "format": "json",
+    "location": "clinic_ops/prescriptions/",
+    "columns": [
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "op",
+        "type": "string"
+      },
+      {
+        "name": "source_table",
+        "type": "string"
+      },
+      {
+        "name": "primary_key",
+        "type": "string"
+      },
+      {
+        "name": "before_image",
+        "type": "string"
+      },
+      {
+        "name": "after_image",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "string"
+      },
+      {
+        "name": "extracted_at",
+        "type": "string"
+      },
+      {
+        "name": "batch_id",
+        "type": "string"
+      },
+      {
+        "name": "source_file",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "ingest_date",
+        "type": "string"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinic_ops_steward",
+      "contains_pii": "false",
+      "grain": "One row per change event (or snapshot row) of prescriptions."
+    }
+  },
+  {
+    "layer": "bronze",
+    "scope": "clinic_ops",
+    "table": "lab_orders",
+    "format": "json",
+    "location": "clinic_ops/lab_orders/",
+    "columns": [
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "op",
+        "type": "string"
+      },
+      {
+        "name": "source_table",
+        "type": "string"
+      },
+      {
+        "name": "primary_key",
+        "type": "string"
+      },
+      {
+        "name": "before_image",
+        "type": "string"
+      },
+      {
+        "name": "after_image",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "string"
+      },
+      {
+        "name": "extracted_at",
+        "type": "string"
+      },
+      {
+        "name": "batch_id",
+        "type": "string"
+      },
+      {
+        "name": "source_file",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "ingest_date",
+        "type": "string"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinic_ops_steward",
+      "contains_pii": "false",
+      "grain": "One row per change event (or snapshot row) of lab_orders."
+    }
+  },
+  {
+    "layer": "bronze",
+    "scope": "clinic_ops",
+    "table": "lab_results",
+    "format": "json",
+    "location": "clinic_ops/lab_results/",
+    "columns": [
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "op",
+        "type": "string"
+      },
+      {
+        "name": "source_table",
+        "type": "string"
+      },
+      {
+        "name": "primary_key",
+        "type": "string"
+      },
+      {
+        "name": "before_image",
+        "type": "string"
+      },
+      {
+        "name": "after_image",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "string"
+      },
+      {
+        "name": "extracted_at",
+        "type": "string"
+      },
+      {
+        "name": "batch_id",
+        "type": "string"
+      },
+      {
+        "name": "source_file",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "ingest_date",
+        "type": "string"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinic_ops_steward",
+      "contains_pii": "false",
+      "grain": "One row per change event (or snapshot row) of lab_results."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "patient",
+    "table": "patient",
+    "format": "parquet",
+    "location": "patient/patient/",
+    "columns": [
+      {
+        "name": "patient_id",
+        "type": "bigint"
+      },
+      {
+        "name": "person_key",
+        "type": "bigint"
+      },
+      {
+        "name": "first_name",
+        "type": "string"
+      },
+      {
+        "name": "last_name",
+        "type": "string"
+      },
+      {
+        "name": "birth_date",
+        "type": "date"
+      },
+      {
+        "name": "sex",
+        "type": "string"
+      },
+      {
+        "name": "phone_masked",
+        "type": "string"
+      },
+      {
+        "name": "email_hash",
+        "type": "string"
+      },
+      {
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "name": "postal_code",
+        "type": "string"
+      },
+      {
+        "name": "national_id_hash",
+        "type": "string"
+      },
+      {
+        "name": "blood_type",
+        "type": "string"
+      },
+      {
+        "name": "insurance_plan",
+        "type": "string"
+      },
+      {
+        "name": "registered_on",
+        "type": "date"
+      },
+      {
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "patient_steward",
+      "contains_pii": "false",
+      "grain": "One row per patient_id (current state, soft-deleted rows kept)."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "patient",
+    "table": "patient_identity_map",
+    "format": "parquet",
+    "location": "patient/patient_identity_map/",
+    "columns": [
+      {
+        "name": "patient_id",
+        "type": "bigint"
+      },
+      {
+        "name": "person_key",
+        "type": "bigint"
+      },
+      {
+        "name": "match_key",
+        "type": "string"
+      },
+      {
+        "name": "is_duplicate",
+        "type": "boolean"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "patient_steward",
+      "contains_pii": "false",
+      "grain": "One row per patient_id."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "patient",
+    "table": "patient_version",
+    "format": "parquet",
+    "location": "patient/patient_version/",
+    "columns": [
+      {
+        "name": "patient_id",
+        "type": "bigint"
+      },
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "name": "insurance_plan",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "is_delete_event",
+        "type": "boolean"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      },
+      {
+        "name": "_valid_from",
+        "type": "timestamp"
+      },
+      {
+        "name": "_valid_to",
+        "type": "timestamp"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "patient_steward",
+      "contains_pii": "false",
+      "grain": "One row per change event of a patient."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "scheduling",
+    "table": "appointment",
+    "format": "parquet",
+    "location": "scheduling/appointment/",
+    "columns": [
+      {
+        "name": "appointment_id",
+        "type": "bigint"
+      },
+      {
+        "name": "patient_id",
+        "type": "bigint"
+      },
+      {
+        "name": "provider_id",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_id",
+        "type": "bigint"
+      },
+      {
+        "name": "scheduled_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "triage_level",
+        "type": "int"
+      },
+      {
+        "name": "reason",
+        "type": "string"
+      },
+      {
+        "name": "checked_in_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "scheduled_date",
+        "type": "date"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "scheduling_steward",
+      "contains_pii": "false",
+      "grain": "One row per appointment_id (current state, soft-deleted rows kept)."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "scheduling",
+    "table": "appointment_status_history",
+    "format": "parquet",
+    "location": "scheduling/appointment_status_history/",
+    "columns": [
+      {
+        "name": "appointment_id",
+        "type": "bigint"
+      },
+      {
+        "name": "change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "previous_status",
+        "type": "string"
+      },
+      {
+        "name": "changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "is_delete_event",
+        "type": "boolean"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      },
+      {
+        "name": "_valid_from",
+        "type": "timestamp"
+      },
+      {
+        "name": "_valid_to",
+        "type": "timestamp"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "scheduling_steward",
+      "contains_pii": "false",
+      "grain": "One row per status change of an appointment."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "scheduling",
+    "table": "provider",
+    "format": "parquet",
+    "location": "scheduling/provider/",
+    "columns": [
+      {
+        "name": "provider_id",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_id",
+        "type": "bigint"
+      },
+      {
+        "name": "full_name",
+        "type": "string"
+      },
+      {
+        "name": "medical_specialty",
+        "type": "string"
+      },
+      {
+        "name": "license_code_hash",
+        "type": "string"
+      },
+      {
+        "name": "hired_on",
+        "type": "date"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "scheduling_steward",
+      "contains_pii": "false",
+      "grain": "One row per provider_id (current state)."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "scheduling",
+    "table": "branch",
+    "format": "parquet",
+    "location": "scheduling/branch/",
+    "columns": [
+      {
+        "name": "branch_id",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_name",
+        "type": "string"
+      },
+      {
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "name": "region",
+        "type": "string"
+      },
+      {
+        "name": "facility_type",
+        "type": "string"
+      },
+      {
+        "name": "opened_on",
+        "type": "date"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "scheduling_steward",
+      "contains_pii": "false",
+      "grain": "One row per branch_id (current state)."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "clinical",
+    "table": "encounter",
+    "format": "parquet",
+    "location": "clinical/encounter/",
+    "columns": [
+      {
+        "name": "encounter_id",
+        "type": "bigint"
+      },
+      {
+        "name": "appointment_id",
+        "type": "bigint"
+      },
+      {
+        "name": "patient_id",
+        "type": "bigint"
+      },
+      {
+        "name": "provider_id",
+        "type": "bigint"
+      },
+      {
+        "name": "started_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "ended_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "duration_minutes",
+        "type": "int"
+      },
+      {
+        "name": "diagnosis_code",
+        "type": "string"
+      },
+      {
+        "name": "diagnosis_desc",
+        "type": "string"
+      },
+      {
+        "name": "diagnosis_chapter",
+        "type": "string"
+      },
+      {
+        "name": "pain_level",
+        "type": "int"
+      },
+      {
+        "name": "heart_rate_bpm",
+        "type": "int"
+      },
+      {
+        "name": "systolic_mmhg",
+        "type": "int"
+      },
+      {
+        "name": "diastolic_mmhg",
+        "type": "int"
+      },
+      {
+        "name": "clinical_note_masked",
+        "type": "string"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "started_date",
+        "type": "date"
+      }
+    ],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per encounter_id (current state)."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "clinical",
+    "table": "prescription",
+    "format": "parquet",
+    "location": "clinical/prescription/",
+    "columns": [
+      {
+        "name": "prescription_id",
+        "type": "bigint"
+      },
+      {
+        "name": "encounter_id",
+        "type": "bigint"
+      },
+      {
+        "name": "drug_name_generic",
+        "type": "string"
+      },
+      {
+        "name": "drug_name_brand",
+        "type": "string"
+      },
+      {
+        "name": "dosage_text",
+        "type": "string"
+      },
+      {
+        "name": "pharmacy_name",
+        "type": "string"
+      },
+      {
+        "name": "ndc_code",
+        "type": "string"
+      },
+      {
+        "name": "issued_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per prescription_id (current state)."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "clinical",
+    "table": "lab_order",
+    "format": "parquet",
+    "location": "clinical/lab_order/",
+    "columns": [
+      {
+        "name": "lab_order_id",
+        "type": "bigint"
+      },
+      {
+        "name": "encounter_id",
+        "type": "bigint"
+      },
+      {
+        "name": "lab_test",
+        "type": "string"
+      },
+      {
+        "name": "lab_test_type",
+        "type": "string"
+      },
+      {
+        "name": "ordered_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per lab_order_id (current state)."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "clinical",
+    "table": "lab_result",
+    "format": "parquet",
+    "location": "clinical/lab_result/",
+    "columns": [
+      {
+        "name": "lab_result_id",
+        "type": "bigint"
+      },
+      {
+        "name": "lab_order_id",
+        "type": "bigint"
+      },
+      {
+        "name": "result_value",
+        "type": "string"
+      },
+      {
+        "name": "abnormal_flag",
+        "type": "boolean"
+      },
+      {
+        "name": "resulted_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per lab_result_id (current state)."
+    }
+  },
+  {
+    "layer": "silver",
+    "scope": "reference",
+    "table": "diagnosis_code",
+    "format": "parquet",
+    "location": "reference/diagnosis_code/",
+    "columns": [
+      {
+        "name": "code",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "type": "string"
+      },
+      {
+        "name": "chapter",
+        "type": "string"
+      },
+      {
+        "name": "first_seen_on",
+        "type": "date"
+      },
+      {
+        "name": "_cdc_change_id",
+        "type": "bigint"
+      },
+      {
+        "name": "_cdc_op",
+        "type": "string"
+      },
+      {
+        "name": "_source_changed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "_is_deleted",
+        "type": "boolean"
+      },
+      {
+        "name": "_row_hash",
+        "type": "string"
+      },
+      {
+        "name": "_batch_id",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "data_engineer",
+      "steward": "reference_steward",
+      "contains_pii": "false",
+      "grain": "One row per diagnosis code."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "operations",
+    "table": "dim_date",
+    "format": "parquet",
+    "location": "operations/dim_date/",
+    "columns": [
+      {
+        "name": "date_key",
+        "type": "int"
+      },
+      {
+        "name": "date",
+        "type": "date"
+      },
+      {
+        "name": "year",
+        "type": "int"
+      },
+      {
+        "name": "quarter",
+        "type": "int"
+      },
+      {
+        "name": "month",
+        "type": "int"
+      },
+      {
+        "name": "month_name",
+        "type": "string"
+      },
+      {
+        "name": "day_of_month",
+        "type": "int"
+      },
+      {
+        "name": "day_of_week",
+        "type": "int"
+      },
+      {
+        "name": "is_weekend",
+        "type": "boolean"
+      },
+      {
+        "name": "week_start_date",
+        "type": "date"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "operations_steward",
+      "contains_pii": "false",
+      "grain": "One row per calendar date."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "operations",
+    "table": "dim_branch",
+    "format": "parquet",
+    "location": "operations/dim_branch/",
+    "columns": [
+      {
+        "name": "branch_key",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_id",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_name",
+        "type": "string"
+      },
+      {
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "name": "region",
+        "type": "string"
+      },
+      {
+        "name": "facility_type",
+        "type": "string"
+      },
+      {
+        "name": "opened_on",
+        "type": "date"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "operations_steward",
+      "contains_pii": "false",
+      "grain": "One row per branch."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "operations",
+    "table": "dim_provider",
+    "format": "parquet",
+    "location": "operations/dim_provider/",
+    "columns": [
+      {
+        "name": "provider_key",
+        "type": "bigint"
+      },
+      {
+        "name": "provider_id",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_key",
+        "type": "bigint"
+      },
+      {
+        "name": "full_name",
+        "type": "string"
+      },
+      {
+        "name": "medical_specialty",
+        "type": "string"
+      },
+      {
+        "name": "hired_on",
+        "type": "date"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "operations_steward",
+      "contains_pii": "false",
+      "grain": "One row per provider."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "operations",
+    "table": "dim_patient",
+    "format": "parquet",
+    "location": "operations/dim_patient/",
+    "columns": [
+      {
+        "name": "patient_key",
+        "type": "bigint"
+      },
+      {
+        "name": "patient_id",
+        "type": "bigint"
+      },
+      {
+        "name": "person_key",
+        "type": "bigint"
+      },
+      {
+        "name": "sex",
+        "type": "string"
+      },
+      {
+        "name": "age_band",
+        "type": "string"
+      },
+      {
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "name": "insurance_plan",
+        "type": "string"
+      },
+      {
+        "name": "blood_type",
+        "type": "string"
+      },
+      {
+        "name": "registered_on",
+        "type": "date"
+      },
+      {
+        "name": "valid_from",
+        "type": "timestamp"
+      },
+      {
+        "name": "valid_to",
+        "type": "timestamp"
+      },
+      {
+        "name": "is_current",
+        "type": "boolean"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "operations_steward",
+      "contains_pii": "false",
+      "grain": "One row per version of (city, insurance_plan) per patient_id."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "operations",
+    "table": "fct_appointment",
+    "format": "parquet",
+    "location": "operations/fct_appointment/",
+    "columns": [
+      {
+        "name": "appointment_id",
+        "type": "bigint"
+      },
+      {
+        "name": "patient_key",
+        "type": "bigint"
+      },
+      {
+        "name": "provider_key",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_key",
+        "type": "bigint"
+      },
+      {
+        "name": "scheduled_date_key",
+        "type": "int"
+      },
+      {
+        "name": "scheduled_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "checked_in_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "started_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "completed_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "outcome",
+        "type": "string"
+      },
+      {
+        "name": "lead_time_days",
+        "type": "decimal(6,2)"
+      },
+      {
+        "name": "wait_minutes",
+        "type": "int"
+      },
+      {
+        "name": "duration_minutes",
+        "type": "int"
+      },
+      {
+        "name": "is_no_show",
+        "type": "boolean"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "scheduled_date",
+        "type": "date"
+      }
+    ],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "operations_steward",
+      "contains_pii": "false",
+      "grain": "One row per non-deleted appointment."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "operations",
+    "table": "agg_branch_daily",
+    "format": "parquet",
+    "location": "operations/agg_branch_daily/",
+    "columns": [
+      {
+        "name": "branch_key",
+        "type": "bigint"
+      },
+      {
+        "name": "date_key",
+        "type": "int"
+      },
+      {
+        "name": "appointments_scheduled",
+        "type": "int"
+      },
+      {
+        "name": "appointments_completed",
+        "type": "int"
+      },
+      {
+        "name": "no_shows",
+        "type": "int"
+      },
+      {
+        "name": "avg_wait_minutes",
+        "type": "decimal(6,2)"
+      },
+      {
+        "name": "utilization_pct",
+        "type": "decimal(5,2)"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "date",
+        "type": "date"
+      }
+    ],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "operations_steward",
+      "contains_pii": "false",
+      "grain": "One row per branch per scheduled date."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "clinical",
+    "table": "fct_encounter",
+    "format": "parquet",
+    "location": "clinical/fct_encounter/",
+    "columns": [
+      {
+        "name": "encounter_id",
+        "type": "bigint"
+      },
+      {
+        "name": "appointment_id",
+        "type": "bigint"
+      },
+      {
+        "name": "patient_key",
+        "type": "bigint"
+      },
+      {
+        "name": "provider_key",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_key",
+        "type": "bigint"
+      },
+      {
+        "name": "date_key",
+        "type": "int"
+      },
+      {
+        "name": "started_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "ended_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "duration_minutes",
+        "type": "int"
+      },
+      {
+        "name": "diagnosis_code",
+        "type": "string"
+      },
+      {
+        "name": "diagnosis_chapter",
+        "type": "string"
+      },
+      {
+        "name": "pain_level",
+        "type": "int"
+      },
+      {
+        "name": "heart_rate_bpm",
+        "type": "int"
+      },
+      {
+        "name": "systolic_mmhg",
+        "type": "int"
+      },
+      {
+        "name": "diastolic_mmhg",
+        "type": "int"
+      },
+      {
+        "name": "bp_band",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [
+      {
+        "name": "month_start_date",
+        "type": "date"
+      }
+    ],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per non-deleted encounter."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "clinical",
+    "table": "fct_prescription",
+    "format": "parquet",
+    "location": "clinical/fct_prescription/",
+    "columns": [
+      {
+        "name": "prescription_id",
+        "type": "bigint"
+      },
+      {
+        "name": "encounter_id",
+        "type": "bigint"
+      },
+      {
+        "name": "patient_key",
+        "type": "bigint"
+      },
+      {
+        "name": "provider_key",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_key",
+        "type": "bigint"
+      },
+      {
+        "name": "date_key",
+        "type": "int"
+      },
+      {
+        "name": "drug_name_generic",
+        "type": "string"
+      },
+      {
+        "name": "drug_name_brand",
+        "type": "string"
+      },
+      {
+        "name": "pharmacy_name",
+        "type": "string"
+      },
+      {
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per non-deleted prescription."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "clinical",
+    "table": "fct_lab_result",
+    "format": "parquet",
+    "location": "clinical/fct_lab_result/",
+    "columns": [
+      {
+        "name": "lab_result_id",
+        "type": "bigint"
+      },
+      {
+        "name": "lab_order_id",
+        "type": "bigint"
+      },
+      {
+        "name": "encounter_id",
+        "type": "bigint"
+      },
+      {
+        "name": "patient_key",
+        "type": "bigint"
+      },
+      {
+        "name": "branch_key",
+        "type": "bigint"
+      },
+      {
+        "name": "date_key",
+        "type": "int"
+      },
+      {
+        "name": "lab_test",
+        "type": "string"
+      },
+      {
+        "name": "lab_test_type",
+        "type": "string"
+      },
+      {
+        "name": "ordered_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "resulted_at",
+        "type": "timestamp"
+      },
+      {
+        "name": "turnaround_hours",
+        "type": "decimal(7,2)"
+      },
+      {
+        "name": "abnormal_flag",
+        "type": "boolean"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per non-deleted lab result."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "clinical",
+    "table": "agg_diagnosis_monthly",
+    "format": "parquet",
+    "location": "clinical/agg_diagnosis_monthly/",
+    "columns": [
+      {
+        "name": "branch_key",
+        "type": "bigint"
+      },
+      {
+        "name": "month_start_date",
+        "type": "date"
+      },
+      {
+        "name": "diagnosis_chapter",
+        "type": "string"
+      },
+      {
+        "name": "diagnosis_code",
+        "type": "string"
+      },
+      {
+        "name": "encounter_count",
+        "type": "int"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per branch, month and diagnosis code."
+    }
+  },
+  {
+    "layer": "gold",
+    "scope": "clinical",
+    "table": "agg_lab_turnaround_weekly",
+    "format": "parquet",
+    "location": "clinical/agg_lab_turnaround_weekly/",
+    "columns": [
+      {
+        "name": "lab_test_type",
+        "type": "string"
+      },
+      {
+        "name": "week_start_date",
+        "type": "date"
+      },
+      {
+        "name": "results_count",
+        "type": "int"
+      },
+      {
+        "name": "avg_turnaround_hours",
+        "type": "decimal(7,2)"
+      },
+      {
+        "name": "max_turnaround_hours",
+        "type": "decimal(7,2)"
+      }
+    ],
+    "partition_keys": [],
+    "parameters": {
+      "owner_role": "analytics_engineer",
+      "steward": "clinical_steward",
+      "contains_pii": "false",
+      "grain": "One row per lab test type per week."
+    }
+  }
+]

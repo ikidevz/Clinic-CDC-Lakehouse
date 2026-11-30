@@ -1,0 +1,20 @@
+# The medallion standard as data. Rules M1..M10 (src/clinic/standard/rules.py) read this file.
+environments = ["dev", "test", "prod"]
+layers = ["bronze", "silver", "gold", "semantic", "ops", "sandbox"]
+bucket_layers = ["bronze", "silver", "gold", "sandbox"]
+bucket_pattern = "clinic-{layer}-{env}"
+database_pattern = "{layer}_{env}_{name}"       # ops uses "ops_{env}"
+
+[sources]
+declared = ["clinic_ops", "clinic_ops_dms"]     # bronze is organised by SOURCE SYSTEM
+
+[domains]
+silver = ["patient", "scheduling", "clinical", "reference"]
+
+[subjects]
+gold = ["operations", "clinical"]
+semantic = ["operations", "clinical"]
+
+[retention]
+bronze_days = 30
+archive_prefix = "_archive/"

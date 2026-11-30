@@ -1,0 +1,16 @@
+raw,canonical
+scheduled,scheduled
+checked_in,checked_in
+completed,completed
+no_show,no_show
+Scheduled,scheduled
+Rescheduled,scheduled
+Pending Insurance Approval,scheduled
+Lab Work Required Before Visit,scheduled
+Follow-Up Required,scheduled
+Checked In,checked_in
+Waiting for Physician,checked_in
+Completed,completed
+Telehealth Completed,completed
+No Show,no_show
+Canceled,

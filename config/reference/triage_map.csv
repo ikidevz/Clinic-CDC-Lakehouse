@@ -1,0 +1,10 @@
+raw,canonical
+Immediate Emergency,1
+Critical,1
+Requires Isolation Precautions,2
+High,2
+"Urgent, Stable",3
+Medium,3
+Low,4
+Delayed Care Appropriate,5
+Non-Urgent Walk-in,5

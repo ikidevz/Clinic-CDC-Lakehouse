@@ -1,0 +1,13 @@
+branch_no,branch_name,city,region,postal_code,weight
+1,Luna Clinic Quezon City,Quezon City,National Capital Region,1100,18
+2,Luna Clinic Makati,Makati,National Capital Region,1200,14
+3,Luna Clinic Cebu,Cebu City,Central Visayas,6000,12
+4,Luna Clinic Davao,Davao City,Davao Region,8000,10
+5,Luna Clinic Pasig,Pasig,National Capital Region,1600,9
+6,Luna Clinic Iloilo,Iloilo City,Western Visayas,5000,8
+7,Luna Clinic Cagayan de Oro,Cagayan de Oro,Northern Mindanao,9000,7
+8,Luna Clinic Baguio,Baguio,Cordillera Administrative Region,2600,6
+9,Luna Clinic Bacolod,Bacolod,Western Visayas,6100,5
+10,Luna Clinic Angeles,Angeles,Central Luzon,2009,4
+11,Luna Clinic Zamboanga,Zamboanga City,Zamboanga Peninsula,7000,4
+12,Luna Clinic General Santos,General Santos,SOCCSKSARGEN,9500,3
